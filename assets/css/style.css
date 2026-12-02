@@ -162,28 +162,31 @@ p:last-child { margin-bottom: 0; }
   color: #c0392b;
 }
 
+/* Tablet e mobile: fundo vertical. A foto ocupa o 1º terço da imagem
+   (1080x1920) e o resto é branco. Imagem fixada pela largura: o branco
+   começa em ~61vw, então o conteúdo começa ali e a logo nunca fica
+   sobre as peças (no original ela ficava escondida). */
 @media (max-width: 1024px) {
   .page-home .hero {
-    min-height: 904px;
-    padding: 0 0 229px 0;
-    background-position: 53% 0;
-    background-size: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding: 61vw 0 32px;
+    background-color: #fff;
+    background-image: url("/assets/img/bg-home-mobile.webp");
+    background-position: top center;
+    background-size: 100% auto;
     --content-width: 632px;
   }
-  .page-home .lead-text { width: 258px; }
-  .lead-form { width: 407px; max-width: 100%; }
+  .page-home .hero__inner { align-items: center; }
+  .page-home .logo { width: 110px; padding: 0 0 6px; }
+  .page-home h1 { width: 100%; text-align: center; }
+  .page-home .lead-text { width: 420px; max-width: 90%; text-align: center; }
+  .lead-form { width: 407px; max-width: 90%; }
 }
 
 @media (max-width: 767px) {
-  .page-home .hero {
-    min-height: 911px;
-    padding: 0 0 24px;
-    background-image: url("/assets/img/bg-home-mobile.webp");
-    background-position: top center;
-    background-size: cover;
-  }
-  .page-home .hero__inner { align-items: center; }
-  .page-home .logo { width: 78px; padding: 39px 0 0; }
+  .page-home .logo { width: 78px; padding: 0 0 4px; }
   .page-home h1 { width: 100%; text-align: center; font-size: 27px; }
   .page-home .lead-text { width: 75%; text-align: center; font-size: 15px; line-height: 1.4; }
   .lead-form { width: 79%; }
@@ -218,19 +221,22 @@ p:last-child { margin-bottom: 0; }
 .page-whatsapp .btn { padding: 10px 40px; }
 
 @media (max-width: 1024px) {
-  .page-atendimento .hero { padding-top: 163px; justify-content: center; }
   .page-atendimento .hero__inner { align-items: center; }
   .page-atendimento .cta-text { width: 499px; max-width: 100%; text-align: center; }
+  .page-atendimento .hero {
+    /* Mesmo esquema da home: foto no topo, branco a partir de ~61vw */
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 61vw 0 32px;
+    justify-content: flex-start;
+    background-color: #fff;
+    background-image: url("/assets/img/bg-atendimento-mobile.webp");
+    background-size: 100% auto;
+  }
+  .page-atendimento .logo { width: 160px; padding-bottom: 20px; }
 }
 
 @media (max-width: 767px) {
-  .page-atendimento .hero {
-    min-height: 763px;
-    min-height: max(763px, 100svh);
-    padding-top: 270px;
-    justify-content: flex-start;
-    background-image: url("/assets/img/bg-atendimento-mobile.webp");
-  }
   .page-atendimento .logo { width: 125px; }
   .page-atendimento h1 { width: 100%; text-align: center; font-size: 36px; }
   .page-atendimento .cta-text { width: 100%; font-size: 21px; line-height: 1.1; }
