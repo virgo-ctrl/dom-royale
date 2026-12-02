@@ -3,7 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
-    { "source": "/atacado", "destination": "/", "permanent": true }
+    { "source": "/atacado", "destination": "/", "permanent": true },
+    { "source": "/atacado/", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
