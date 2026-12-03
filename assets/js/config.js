@@ -6,7 +6,8 @@ window.DR_CONFIG = {
 
   // Para onde vão os dados do formulário da home (POST JSON).
   // Ex.: webhook do n8n. Vazio = só redireciona pro /whatsapp/ sem salvar o lead.
-  leadWebhookUrl: "",
+  // Webhook do n8n da Virgo: grava na aba "Leads LP" da planilha Leads Dom Royale.
+  leadWebhookUrl: "https://webhook.virgomarketingeia.com.br/webhook/dom-royale-lp-lead",
 
   // Página de obrigado após o formulário
   thankYouPath: "/whatsapp/",
